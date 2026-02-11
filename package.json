@@ -2,22 +2,43 @@
   "name": "vhost",
   "version": "1.0.0",
   "description": "A JavaScript utility tool for virtual host management",
-  "main": "src/index.js",
+  "main": "dist/vhost.umd.js",
+  "module": "dist/vhost.esm.js",
+  "browser": "dist/vhost.iife.js",
   "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/vhost.esm.js",
+      "require": "./dist/vhost.umd.js",
+      "browser": "./dist/vhost.iife.js",
+      "default": "./dist/vhost.esm.js"
+    },
+    "./src": {
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
   "scripts": {
+    "build": "rollup -c",
+    "build:watch": "rollup -c -w",
+    "dev": "rollup -c -w",
     "test": "node --test test/**/*.test.js",
     "test:watch": "node --test --watch test/**/*.test.js",
     "lint": "eslint src test",
     "lint:fix": "eslint src test --fix",
     "format": "prettier --write \"src/**/*.js\" \"test/**/*.js\"",
-    "format:check": "prettier --check \"src/**/*.js\" \"test/**/*.js\""
+    "format:check": "prettier --check \"src/**/*.js\" \"test/**/*.js\"",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "vhost",
     "virtual-host",
     "host",
     "utility",
-    "tool"
+    "tool",
+    "vconsole",
+    "debug",
+    "mobile"
   ],
   "author": "",
   "license": "MIT",
@@ -25,10 +46,14 @@
     "node": ">=18.0.0"
   },
   "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
     "eslint": "^8.57.0",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "rollup": "^4.9.6"
   },
   "files": [
+    "dist",
     "src",
     "README.md",
     "LICENSE"

@@ -3,33 +3,35 @@
  * @module vhost
  */
 
-import { VHost } from './vhost.js';
-import { logger } from './utils/logger.js';
-import { validateConfig } from './utils/validator.js';
+import VHost, { getDefaultInstance } from './vhost.js';
 
 /**
- * Creates a new VHost instance
- * @param {Object} config - Configuration object
- * @returns {VHost} VHost instance
+ * 默认导出 VHost 类（类似 vConsole 的使用方式）
+ * 
+ * @example
+ * // ES Module 方式
+ * import VHost from 'vhost';
+ * const vhost = new VHost();
+ * vhost.show();
+ * 
+ * @example
+ * // 带配置选项
+ * import VHost from 'vhost';
+ * const vhost = new VHost({
+ *   debug: true,
+ *   autoShow: true,
+ *   buttonPosition: { right: 20, bottom: 80 }
+ * });
  */
-export function createVHost(config = {}) {
-  const validatedConfig = validateConfig(config);
-  return new VHost(validatedConfig);
-}
+export default VHost;
 
 /**
- * Export all modules
+ * 命名导出
  */
-export { VHost } from './vhost.js';
-export { logger } from './utils/logger.js';
+export { VHost, getDefaultInstance };
+
+/**
+ * 兼容旧的使用方式
+ */
 export { validateConfig } from './utils/validator.js';
 
-/**
- * Default export
- */
-export default {
-  createVHost,
-  VHost,
-  logger,
-  validateConfig,
-};

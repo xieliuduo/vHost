@@ -19,5 +19,14 @@
     "arrow-parens": ["error", "as-needed"],
     "no-multiple-empty-lines": ["error", { "max": 1 }],
     "eol-last": ["error", "always"]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.js", "examples/**/*.js"],
+      "env": {
+        "browser": true,
+        "es2022": true
+      }
+    }
+  ]
 }

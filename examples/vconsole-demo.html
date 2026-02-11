@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>vHost - vConsole 风格使用示例</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      color: #fff;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+    .code-block {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    button {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .info {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border-left: 4px solid rgba(255, 255, 255, 0.5);
+    }
+    .success {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+    .warning {
+      color: #FFC107;
+      font-weight: bold;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 vHost Demo</h1>
+    <p style="text-align: center; font-size: 1.2em;">类似 vConsole 的使用方式</p>
+
+    <h2>📦 在 HTML 中使用</h2>
+    <div class="code-block">
+<pre>&lt;!-- 方式 1: 使用 IIFE 版本（推荐） --&gt;
+&lt;script src="../dist/vhost.iife.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const VHostCtor = window.VHost && (window.VHost.VHost || window.VHost.default || window.VHost);
+  const vhost = new VHostCtor();
+  vhost.show();
+&lt;/script&gt;
+
+&lt;!-- 方式 2: 使用 ES Module --&gt;
+&lt;script type="module"&gt;
+  import VHost from '../dist/vhost.esm.js';
+  const vhost = new VHost();
+  vhost.show();
+&lt;/script&gt;</pre>
+    </div>
+
+    <h2>🎮 交互控制</h2>
+    <div class="button-group">
+      <button onclick="handleShow()">显示 vHost</button>
+      <button onclick="handleHide()">隐藏 vHost</button>
+      <button onclick="handleToggle()">切换状态</button>
+      <button onclick="handleCheck()">检查状态</button>
+    </div>
+
+    <h2>💡 使用方式</h2>
+    <div class="info">
+      <p><strong>方式 1: 创建新实例</strong></p>
+      <div class="code-block">
+<pre>const vhost = new VHost();
+vhost.show();</pre>
+      </div>
+    </div>
+
+    <div class="info">
+      <p><strong>方式 2: 使用默认单例（推荐）</strong></p>
+      <div class="code-block">
+<pre>// 已自动创建全局单例 window.vHostInstance
+window.vHostInstance.show();
+
+// 或使用便捷方法
+showVHost();
+hideVHost();</pre>
+      </div>
+    </div>
+
+    <div class="info">
+      <p><strong>方式 3: 带配置选项</strong></p>
+      <div class="code-block">
+<pre>const vhost = new VHost({
+  debug: true,
+  autoShow: true,
+  buttonPosition: { right: 20, bottom: 80 }
+});</pre>
+      </div>
+    </div>
+
+    <h2>🔧 在项目中使用</h2>
+    <div class="code-block">
+<pre>// 安装
+npm install vhost
+
+// 使用（类似 vConsole）
+import VHost from 'vhost';
+
+const vhost = new VHost();
+vhost.show();</pre>
+    </div>
+
+    <h2>✨ 特性</h2>
+    <ul style="font-size: 1.1em;">
+      <li>✅ 支持 ES Module、UMD、IIFE 多种格式</li>
+      <li>✅ 类似 vConsole 的使用方式</li>
+      <li>✅ 移动端拖拽、手势优化</li>
+      <li>✅ 支持快速切换 Host/IP</li>
+      <li>✅ 完整的 TypeScript 类型支持（计划中）</li>
+      <li>✅ 自动保存配置</li>
+    </ul>
+
+    <h2>📝 API 文档</h2>
+    <div class="info">
+      <p><strong>VHost 实例方法：</strong></p>
+      <ul>
+        <li><code>show()</code> - 显示悬浮按钮</li>
+        <li><code>hide()</code> - 隐藏悬浮按钮</li>
+        <li><code>isVisible()</code> - 检查按钮是否可见</li>
+      </ul>
+    </div>
+
+    <div class="info">
+      <p><strong>全局方法（仅浏览器环境）：</strong></p>
+      <ul>
+        <li><code>window.vHostInstance</code> - 默认单例实例</li>
+        <li><code>showVHost()</code> - 显示悬浮按钮的便捷方法</li>
+        <li><code>hideVHost()</code> - 隐藏悬浮按钮的便捷方法</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; opacity: 0.8;">
+      <p>Made with ❤️ | vHost v1.0.0</p>
+    </div>
+  </div>
+
+  <!-- 引入 vHost（dist 直连，支持 file:// 打开） -->
+  <script src="../dist/vhost.iife.min.js"></script>
+  <script>
+    const VHostCtor = window.VHost && (window.VHost.VHost || window.VHost.default || window.VHost);
+    if (!VHostCtor) {
+      throw new Error('VHost constructor not found. 请确认已正确加载 vhost.iife.min.js');
+    }
+    
+    // 创建全局实例（仅用于演示）
+    window.demoVHost = new VHostCtor();
+    
+    // 绑定交互函数
+    window.handleShow = () => {
+      window.demoVHost.show();
+      showMessage('已显示 vHost 悬浮按钮', 'success');
+    };
+    
+    window.handleHide = () => {
+      window.demoVHost.hide();
+      showMessage('已隐藏 vHost 悬浮按钮', 'warning');
+    };
+    
+    window.handleToggle = () => {
+      if (window.demoVHost.isVisible()) {
+        window.demoVHost.hide();
+        showMessage('已隐藏', 'warning');
+      } else {
+        window.demoVHost.show();
+        showMessage('已显示', 'success');
+      }
+    };
+    
+    window.handleCheck = () => {
+      const visible = window.demoVHost.isVisible();
+      showMessage(`悬浮按钮${visible ? '可见' : '不可见'}`, 'success');
+    };
+    
+    window.showMessage = (msg, type = 'success') => {
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${type === 'success' ? '#4CAF50' : '#FFC107'};
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        z-index: 100001;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        animation: slideDown 0.3s ease;
+      `;
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideUp 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+    };
+    
+    // 添加动画样式
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideDown {
+        from { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+      }
+      @keyframes slideUp {
+        from { transform: translateX(-50%) translateY(0); opacity: 1; }
+        to { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

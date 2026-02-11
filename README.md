@@ -1,9 +1,27 @@
 # vHost 🎯
 
-> 你的移动端调试神器！再也不用为了切换环境重新打包了 🎉
+> 你的移动端调试神器！再也不用为了切换环境重新打包了 🎉  
+> **像 vConsole 一样简单使用：`import VHost from 'vhost'; new VHost()`**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Made with ❤️](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F-ff69b4.svg)](https://github.com)
+
+## 🚀 快速开始
+
+```bash
+# 安装
+npm install vhost
+```
+
+```javascript
+// 使用（类似 vConsole）
+import VHost from 'vhost';
+
+const vhost = new VHost();
+vhost.show();
+```
+
+就这么简单！ 🎉
 
 ## 🤔 这是个啥？
 
@@ -86,11 +104,77 @@ if (process.env.NODE_ENV == 'development' || process.env.VUE_APP_DEPLOYMENT_ENV 
 
 ```
 
-### 使用
+## 📖 使用方式
+
+### 方式 1: ES Module 导入（推荐 - 类似 vConsole）
+
+```javascript
+import VHost from 'vhost';
+
+// 创建实例
+const vhost = new VHost();
+vhost.show();
+
+// 或带配置
+const vhost = new VHost({
+  debug: true,
+  autoShow: true,
+  buttonPosition: { right: 20, bottom: 80 }
+});
+```
+
+### 方式 2: 在 HTML 中使用
+
+```html
+<!-- 通过 <script> 标签引入 -->
+<script src="node_modules/vhost/dist/vhost.iife.min.js"></script>
+<script>
+  const vhost = new VHost();
+  vhost.show();
+</script>
+
+<!-- 或使用 ES Module -->
+<script type="module">
+  import VHost from './node_modules/vhost/dist/vhost.esm.js';
+  const vhost = new VHost();
+  vhost.show();
+</script>
+```
+
+### 方式 3: 在框架中使用
+
+**React:**
+```jsx
+import { useEffect } from 'react';
+import VHost from 'vhost';
+
+function App() {
+  useEffect(() => {
+    const vhost = new VHost({ autoShow: true });
+    return () => vhost.hide();
+  }, []);
+  
+  return <div>Your App</div>;
+}
+```
+
+**Vue 3:**
+```vue
+<script setup>
+import { onMounted } from 'vue';
+import VHost from 'vhost';
+
+onMounted(() => {
+  const vhost = new VHost({ autoShow: true });
+});
+</script>
+```
+
+### 方式 4: 使用全局单例（兼容旧版本）
 
 vHost 会自动创建全局实例 `window.vHostInstance`，你可以：
 
-#### 方式 1: 自动显示（默认行为）
+#### 自动显示（默认行为）
 
 vHost 在开发/测试环境会自动显示悬浮按钮：
 
@@ -105,7 +189,7 @@ https://your-app.com?vhost=1
 localStorage.setItem('__vhost_force_open__', '1');
 ```
 
-#### 方式 2: 手动控制显示
+#### 手动控制显示
 
 ```javascript
 // 显示悬浮按钮
@@ -124,7 +208,7 @@ if (window.vHostInstance.isVisible()) {
 }
 ```
 
-#### 方式 3: 根据自定义条件显示
+#### 根据自定义条件显示
 
 ```javascript
 // 只在特定条件下显示
@@ -142,6 +226,70 @@ if (import.meta.env.DEV) {
 if (process.env.NODE_ENV === 'development') {
   window.vHostInstance?.show();
 }
+```
+
+## 🔧 API 文档
+
+### 构造函数选项
+
+```javascript
+new VHost(options)
+```
+
+**参数：**
+
+| 选项 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `debug` | boolean | `true` | 是否开启调试日志 |
+| `autoShow` | boolean | `false` | 是否自动显示悬浮按钮 |
+| `buttonPosition` | object | `{ right: 20, bottom: 80 }` | 悬浮按钮初始位置 |
+
+**示例：**
+
+```javascript
+const vhost = new VHost({
+  debug: true,
+  autoShow: true,
+  buttonPosition: {
+    right: 20,
+    bottom: 80
+  }
+});
+```
+
+### 实例方法
+
+#### `show()`
+显示悬浮按钮
+
+```javascript
+vhost.show();
+```
+
+#### `hide()`
+隐藏悬浮按钮
+
+```javascript
+vhost.hide();
+```
+
+#### `isVisible()`
+检查悬浮按钮是否可见
+
+```javascript
+const visible = vhost.isVisible();
+console.log(visible); // true 或 false
+```
+
+### 全局方法（浏览器环境）
+
+当通过 `<script>` 标签引入时，会自动创建以下全局对象和方法：
+
+```javascript
+window.VHost          // VHost 类
+window.vHostInstance  // 默认单例实例
+window.showVHost()    // 显示悬浮按钮的便捷方法
+window.hideVHost()    // 隐藏悬浮按钮的便捷方法
 ```
 
 #### 使用步骤
@@ -502,6 +650,59 @@ iOS Safari 可能会自动放大输入框。已通过 `font-size: 16px` 规避�
 - 🐛 [提交 Issue](https://github.com/your-username/vHost/issues)
 - 🎉 [发起 Pull Request](https://github.com/your-username/vHost/pulls)
 - ⭐️ 给项目点个 Star（这是最好的鼓励！）
+
+## 🏗️ 构建与发布
+
+### 开发
+
+```bash
+# 安装依赖
+npm install
+
+# 构建（生成多种格式）
+npm run build
+
+# 监听模式（开发时使用）
+npm run dev
+```
+
+### 构建产物
+
+运行 `npm run build` 后会生成以下文件：
+
+```
+dist/
+├── vhost.esm.js          # ES Module 格式
+├── vhost.esm.min.js      # ES Module 压缩版
+├── vhost.umd.js          # UMD 格式（Node.js 和浏览器）
+├── vhost.umd.min.js      # UMD 压缩版
+├── vhost.iife.js         # IIFE 格式（浏览器 <script> 标签）
+└── vhost.iife.min.js     # IIFE 压缩版
+```
+
+### 发布到 npm
+
+```bash
+# 发布前会自动构建
+npm publish
+```
+
+**package.json 配置说明：**
+
+```json
+{
+  "main": "dist/vhost.umd.js",      // CommonJS 入口
+  "module": "dist/vhost.esm.js",    // ES Module 入口
+  "browser": "dist/vhost.iife.js",  // 浏览器入口
+  "exports": {
+    ".": {
+      "import": "./dist/vhost.esm.js",
+      "require": "./dist/vhost.umd.js",
+      "browser": "./dist/vhost.iife.js"
+    }
+  }
+}
+```
 
 ## 📜 开源协议
 
