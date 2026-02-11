@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vHost 示例 - 自定义控制</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 600px;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    
+    .control-group {
+      margin-bottom: 30px;
+    }
+    
+    .control-group h2 {
+      color: #667eea;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-danger {
+      background: #f56c6c;
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background: #e85a5a;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245, 108, 108, 0.4);
+    }
+    
+    .btn-info {
+      background: #409eff;
+      color: white;
+    }
+    
+    .btn-info:hover {
+      background: #328eef;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(64, 158, 255, 0.4);
+    }
+    
+    .btn-success {
+      background: #67c23a;
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: #5daf34;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(103, 194, 58, 0.4);
+    }
+    
+    .status {
+      padding: 12px 20px;
+      background: #f4f4f5;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-family: monospace;
+      font-size: 14px;
+      color: #606266;
+    }
+    
+    .status strong {
+      color: #333;
+    }
+    
+    .status.visible {
+      background: #f0f9ff;
+      border-left: 4px solid #409eff;
+    }
+    
+    .status.hidden {
+      background: #fef0f0;
+      border-left: 4px solid #f56c6c;
+    }
+    
+    code {
+      background: #f4f4f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #e83e8c;
+    }
+    
+    .tips {
+      background: #fff7e6;
+      border-left: 4px solid #faad14;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #666;
+    }
+    
+    .tips strong {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 vHost 演示</h1>
+    <p class="subtitle">通过 Public API 完全控制悬浮按钮的显示</p>
+    
+    <div class="control-group">
+      <h2>基础控制</h2>
+      <button class="btn btn-primary" onclick="showVHost()">
+        📱 显示悬浮按钮
+      </button>
+      <button class="btn btn-danger" onclick="hideVHost()">
+        🙈 隐藏悬浮按钮
+      </button>
+      <button class="btn btn-info" onclick="checkStatus()">
+        🔍 检查状态
+      </button>
+      <div id="status" class="status"></div>
+    </div>
+    
+    <div class="control-group">
+      <h2>进阶功能</h2>
+      <button class="btn btn-success" onclick="toggleVHost()">
+        🔄 切换显示/隐藏
+      </button>
+      <button class="btn btn-info" onclick="delayedShow()">
+        ⏰ 2秒后显示
+      </button>
+      <button class="btn btn-primary" onclick="conditionalShow()">
+        🎲 条件显示（50%概率）
+      </button>
+    </div>
+    
+    <div class="control-group">
+      <h2>控制台示例</h2>
+      <p style="color: #666; font-size: 14px; margin-bottom: 10px;">
+        打开浏览器控制台，可以执行以下命令：
+      </p>
+      <div style="background: #f4f4f5; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 13px; line-height: 1.8;">
+        <div>// 显示按钮</div>
+        <div style="color: #667eea;">window.vHostInstance.show()</div>
+        <div style="margin-top: 8px;">// 隐藏按钮</div>
+        <div style="color: #f56c6c;">window.vHostInstance.hide()</div>
+        <div style="margin-top: 8px;">// 检查状态</div>
+        <div style="color: #409eff;">window.vHostInstance.isVisible()</div>
+      </div>
+    </div>
+    
+    <div class="tips">
+      <strong>💡 提示：</strong><br>
+      - vHost 已自动实例化为 <code>window.vHostInstance</code><br>
+      - 提供便捷方法：<code>showVHost()</code> 和 <code>hideVHost()</code><br>
+      - 开发环境会自动显示，生产环境需手动调用<br>
+      - 可通过 URL 参数 <code>?vhost=1</code> 强制显示
+    </div>
+  </div>
+
+  <!-- 引入 vHost -->
+  <script src="../src/vhost.js"></script>
+  
+  <script>
+    // 示例：显示悬浮按钮
+    function showVHost() {
+      window.vHostInstance.show();
+      updateStatus();
+    }
+    
+    // 示例：隐藏悬浮按钮
+    function hideVHost() {
+      window.vHostInstance.hide();
+      updateStatus();
+    }
+    
+    // 示例：检查状态
+    function checkStatus() {
+      updateStatus();
+    }
+    
+    // 示例：切换显示/隐藏
+    function toggleVHost() {
+      if (window.vHostInstance.isVisible()) {
+        window.vHostInstance.hide();
+      } else {
+        window.vHostInstance.show();
+      }
+      updateStatus();
+    }
+    
+    // 示例：延迟显示
+    function delayedShow() {
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = '⏰ 将在 2 秒后显示...';
+      statusEl.className = 'status';
+      
+      setTimeout(() => {
+        window.vHostInstance.show();
+        updateStatus();
+      }, 2000);
+    }
+    
+    // 示例：条件显示
+    function conditionalShow() {
+      const shouldShow = Math.random() > 0.5;
+      if (shouldShow) {
+        window.vHostInstance.show();
+        alert('🎉 幸运！按钮已显示');
+      } else {
+        window.vHostInstance.hide();
+        alert('😅 运气不佳，按钮已隐藏');
+      }
+      updateStatus();
+    }
+    
+    // 更新状态显示
+    function updateStatus() {
+      const statusEl = document.getElementById('status');
+      const isVisible = window.vHostInstance.isVisible();
+      
+      if (isVisible) {
+        statusEl.className = 'status visible';
+        statusEl.innerHTML = '<strong>✅ 状态：</strong>悬浮按钮正在显示';
+      } else {
+        statusEl.className = 'status hidden';
+        statusEl.innerHTML = '<strong>❌ 状态：</strong>悬浮按钮已隐藏';
+      }
+    }
+    
+    // 页面加载时显示当前状态
+    window.addEventListener('load', () => {
+      updateStatus();
+      
+      // 示例：监听键盘快捷键（Ctrl + D 切换）
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'd') {
+          e.preventDefault();
+          toggleVHost();
+        }
+      });
+      
+      console.log('%c🎯 vHost 演示页面已加载', 'color: #667eea; font-size: 16px; font-weight: bold;');
+      console.log('%c提示：按 Ctrl + D 可快速切换 vHost 显示状态', 'color: #666; font-size: 12px;');
+    });
+  </script>
+</body>
+</html>
